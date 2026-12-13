@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HEAVEN EDITOR STUDIO</string>
+    <string name="launcher_app_name">HEAVEN ES</string>
+    <string name="brand_wordmark">HEAVEN EDITOR STUDIO</string>
+    <string name="app_slug">heaven-editor-studio</string>
+    <string name="app_publisher">HEAVEN</string>
+    <string name="app_author">Tushar Kanti Das</string>
+    <string name="app_release_channel">Alpha</string>
+    <string name="splash_brand_name">HEAVEN</string>
+    <string name="splash_brand_icon_cd">HEAVEN brand icon</string>
+    <string name="my_projects">My Projects</string>
+    <string name="create_new_project">New Video</string>
+    <string name="import_project">New Design</string>
+    <string name="archive_projects">Archive Projects</string>
+    <string name="settings_title">Settings</string>
+    <string name="search_projects_hint">Search projects by name or type…</string>
+    <string name="search_tools_hint">Search project actions and settings…</string>
+    <string name="help_shortcuts_title">Help &amp; Shortcuts</string>
+    <string name="export_project_title">Export Project</string>
+    <string name="empty_library_title">Your local workspace is empty</string>
+    <string name="empty_library_subtitle">Tap New Video or New Design to begin, or import an existing file.</string>
+    <string name="project_folder_onboarding_title">Set Up Your HEAVEN EDITOR STUDIO Folder</string>
+    <string name="project_folder_onboarding_desc">Select or create a dedicated \"HEAVEN EDITOR STUDIO\" folder to keep your projects and assets organized across restarts. Access is strictly limited to the folder you choose.</string>
+    <string name="project_folder_select_button">Select Folder</string>
+    <string name="project_folder_not_now">Not Now</string>
+    <string name="project_folder_revoked_title">Project folder access lost</string>
+    <string name="project_folder_revoked_desc">Permission for your selected project folder was revoked or the folder is no longer available. Select the folder again to continue syncing.</string>
+    <string name="project_folder_reselect_button">Select Folder Again</string>
+    <string name="project_folder_dismiss">Dismiss</string>
+    <string name="project_folder_settings_desc">HEAVEN EDITOR STUDIO uses Android Storage Access Framework (ACTION_OPEN_DOCUMENT_TREE) so it can read and save projects only inside the folder you select, without broad storage permissions.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "HEAVEN EDITOR STUDIO",
+  "description": "Modular C++23 offline Image and Video Editor Studio workspace for Android landscape devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

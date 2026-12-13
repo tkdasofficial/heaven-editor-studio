@@ -1,0 +1,1024 @@
+HEAVEN STUDIO — PHASE 6: PROFESSIONAL 3D ANIMATION ENGINE
+
+PRIMARY OBJECTIVE
+
+Implement a complete, production-oriented 3D Animation Engine inside HEAVEN STUDIO.
+
+This phase must add professional animation creation, editing, preview, playback, retargeting, and export capabilities. It must integrate directly with the existing systems from:
+
+- Phase 1: Universal Import/Export Engine
+- Phase 2: 3D Modeling & Mesh Editing
+- Phase 3: Skeleton Generation, Bone Creation & Automatic/Manual Rigging
+- Phase 4: UV Mapping & Unwrapping
+- Phase 5: Materials & Texturing
+
+Do not rebuild or replace these existing systems. Extend their existing architecture and reuse their data structures wherever possible.
+
+The application must remain fully offline-first. Animation creation, editing, playback, processing, and export must work locally without mandatory cloud services or internet access.
+
+---
+
+1. EXISTING PROJECT AUDIT
+
+Before implementation:
+
+1. Inspect the complete existing HEAVEN STUDIO codebase.
+2. Identify the existing mesh, skeleton, bone hierarchy, rigging, skin weights, IK/FK, material, and import/export systems.
+3. Identify the current rendering engine, viewport architecture, scene graph, asset management, undo/redo, and project serialization systems.
+4. Identify available animation-related libraries and dependencies.
+5. Reuse existing systems instead of introducing duplicate implementations.
+6. Check the actual capabilities and limitations of the current architecture.
+7. Create a modular implementation plan based on the existing code.
+
+Do not delete working features or replace functional systems with mock implementations.
+
+2. ANIMATION SYSTEM FOUNDATION
+
+Build a complete animation data system supporting:
+
+- Animation clips and actions.
+- Keyframes and keyframe channels.
+- Animation tracks.
+- Bone transformations.
+- Object transformations.
+- Mesh deformation where supported.
+- Morph targets and shape keys.
+- Animation layers.
+- Animation events and markers.
+- Animation metadata.
+- Playback settings.
+- Animation controllers.
+- Animation transitions.
+- Animation libraries and reusable actions.
+
+Each animation must be independently editable, duplicable, renameable, removable, and reusable.
+
+Support multiple animation clips for one character or object without overwriting other clips.
+
+Store animation data inside the native project format and maintain references to the corresponding objects, skeletons, and meshes.
+
+3. KEYFRAME ANIMATION ENGINE
+
+Implement a fully functional keyframe animation system.
+
+Support keyframes for:
+
+- Position / Translation.
+- Rotation.
+- Scale.
+- Bone transformations.
+- Object transformations.
+- Camera properties.
+- Light properties.
+- Material parameters where supported.
+- Morph target weights.
+- Facial expressions.
+- Mechanical properties.
+- Custom animatable properties.
+
+Required functionality:
+
+- Insert keyframe.
+- Delete keyframe.
+- Move keyframe.
+- Duplicate keyframe.
+- Copy and paste keyframes.
+- Select multiple keyframes.
+- Select all keyframes.
+- Insert keyframes for selected properties.
+- Insert keyframes for all supported properties.
+- Automatic keyframe insertion where enabled.
+- Replace existing keyframes with confirmation where necessary.
+- Keyframe interpolation controls.
+- Keyframe snapping.
+- Frame-by-frame navigation.
+- Keyframe range selection.
+- Keyframe visibility and filtering.
+
+Keyframes must update the actual animation data and viewport, not merely display visual markers.
+
+4. TIMELINE EDITOR
+
+Create a professional timeline editor.
+
+Required features:
+
+- Frame-based timeline.
+- Configurable frame rate.
+- Start and end frame.
+- Current frame indicator.
+- Playback range.
+- Play, pause, stop, restart.
+- Previous and next frame.
+- Previous and next keyframe.
+- Timeline zoom and horizontal scrolling.
+- Frame ruler.
+- Keyframe markers.
+- Animation clip boundaries.
+- Loop playback.
+- Playback speed control.
+- Range playback.
+- Timeline markers and named events.
+- Scrubbing through the timeline.
+- Current frame numerical input.
+- Frame snapping.
+- Timeline selection and navigation.
+
+Support common frame rates:
+
+- 12 FPS
+- 15 FPS
+- 24 FPS
+- 25 FPS
+- 30 FPS
+- 48 FPS
+- 50 FPS
+- 60 FPS
+- Custom FPS
+
+The frame rate must be configurable per animation or project where appropriate.
+
+Playback must remain synchronized with the actual scene evaluation and rendering system.
+
+5. DOPE SHEET EDITOR
+
+Implement a professional Dope Sheet for managing animation keyframes.
+
+Required features:
+
+- Display keyframes by object, bone, and property.
+- Group animation channels.
+- Expand and collapse channel groups.
+- Select, move, duplicate, delete, and edit keyframes.
+- Multi-keyframe selection.
+- Box selection.
+- Range selection.
+- Keyframe scaling and time shifting.
+- Copy/paste animation data.
+- Channel filtering.
+- Search animation channels.
+- Hide and lock channels.
+- Synchronize selected channels with the timeline.
+- Keyframe interpolation visualization.
+- Frame snapping.
+- Group related bone channels.
+
+Support editing multiple bones and objects within the same animation.
+
+Changes in the Dope Sheet must immediately update the animation data and timeline.
+
+6. GRAPH EDITOR / CURVE EDITOR
+
+Implement a functional Graph Editor for precise animation control.
+
+Support animation curves for:
+
+- Location.
+- Rotation.
+- Scale.
+- Bone properties.
+- Object properties.
+- Morph target weights.
+- Material properties.
+- Other supported animatable values.
+
+Required curve functionality:
+
+- Display F-curves or equivalent animation curves.
+- Select and edit curve points.
+- Edit keyframe values numerically.
+- Move control handles.
+- Adjust handle types.
+- Change interpolation modes.
+- Adjust animation timing and values.
+- Curve scaling and transformation.
+- Zoom and pan.
+- Channel isolation.
+- Curve visibility controls.
+- Frame and value snapping.
+- Automatic curve smoothing.
+- Break and reconnect handles.
+- Linear and constant interpolation.
+- Bézier interpolation.
+- Smooth interpolation.
+- Weighted handles where supported.
+
+Support extrapolation modes:
+
+- Constant.
+- Linear.
+- Cyclic / Loop.
+- Other supported extrapolation modes.
+
+Changes must affect actual animation playback.
+
+7. INTERPOLATION AND ANIMATION CURVES
+
+Implement a complete interpolation system.
+
+Support:
+
+- Constant / Stepped.
+- Linear.
+- Bézier.
+- Ease In.
+- Ease Out.
+- Ease In-Out.
+- Smooth.
+- Custom curves.
+
+For rotations, use appropriate rotation interpolation, including quaternion interpolation where required, to prevent unwanted twisting and rotation artifacts.
+
+Support:
+
+- Shortest-path rotation interpolation.
+- Quaternion interpolation.
+- Euler rotation editing.
+- Rotation continuity handling.
+- Optional curve overshoot control.
+
+Ensure interpolation behaves correctly between keyframes and does not create unexpected transformations.
+
+8. ANIMATION CLIPS AND ACTION MANAGEMENT
+
+Implement an animation clip and action management system.
+
+Features:
+
+- Create new animation.
+- Rename animation.
+- Duplicate animation.
+- Delete animation.
+- Save animation.
+- Load animation.
+- Import animation.
+- Export animation.
+- Preview animation.
+- Set animation duration.
+- Set start/end frames.
+- Set loop behavior.
+- Set playback speed.
+- Assign animations to objects or characters.
+- Manage multiple actions for one rig.
+- Reuse animations across compatible rigs.
+- Organize animations into local libraries.
+
+Allow multiple named clips for the same character, such as:
+
+- Idle
+- Walk
+- Run
+- Sprint
+- Jump
+- Fall
+- Land
+- Crouch
+- Crawl
+- Turn
+- Attack
+- Hit Reaction
+- Death
+- Reload
+- Aim
+- Shoot
+- Climb
+- Swim
+- Emote
+
+These are examples of animation names, not pre-created fake animations. The system must allow users to create their own actual animations.
+
+9. ANIMATION LAYERS AND BLENDING
+
+Implement an animation layering system.
+
+Features:
+
+- Create animation layers.
+- Rename and duplicate layers.
+- Enable/disable layers.
+- Lock layers.
+- Reorder layers.
+- Adjust layer influence.
+- Blend multiple animations.
+- Additive animation.
+- Override animation.
+- Layer masks.
+- Bone-specific layer influence.
+- Blend selected body regions.
+- Adjust blending weight.
+- Layer-specific keyframes.
+- Merge or bake layers into a final animation.
+
+Example:
+
+A character can play a walking animation while simultaneously performing an upper-body aiming or shooting animation.
+
+The lower body and upper body must be independently controllable when compatible rigs and masks are available.
+
+Avoid destructive changes to original animation clips unless the user explicitly chooses to apply or bake them.
+
+10. IK/FK ANIMATION INTEGRATION
+
+Integrate the animation engine with Phase 3 IK/FK rigging.
+
+Support:
+
+- Animate IK controls.
+- Animate FK bones.
+- IK/FK switching.
+- IK/FK blending where supported.
+- Keyframe IK targets.
+- Keyframe pole targets.
+- Animate joint constraints.
+- Animate control bones.
+- Preserve bone hierarchy.
+- Convert or bake IK animation into FK bone animation.
+- Convert or bake FK animation into compatible IK controls where technically possible.
+
+Support common IK workflows:
+
+- Arm IK.
+- Leg IK.
+- Foot placement.
+- Hand positioning.
+- Spine control.
+- Head control.
+- Custom IK chains.
+
+The existing rigging system must remain functional. Do not create a separate incompatible rig system.
+
+11. POSE MODE AND POSE LIBRARY
+
+Implement a professional Pose Mode.
+
+Features:
+
+- Select individual bones.
+- Rotate and translate bones.
+- Adjust supported bone properties.
+- Pose selected bones.
+- Pose full character.
+- Mirror poses.
+- Copy and paste poses.
+- Save poses.
+- Load poses.
+- Duplicate poses.
+- Create pose libraries.
+- Apply poses at selected frames.
+- Blend between poses.
+- Reset selected bones.
+- Reset complete pose.
+
+Support left/right pose mirroring for compatible symmetrical rigs.
+
+Pose operations must preserve the existing skeleton and rig structure.
+
+12. CHARACTER ANIMATION WORKFLOWS
+
+Provide specialized workflows for character animation.
+
+Support creation and editing of:
+
+- Idle animations.
+- Walking animations.
+- Running animations.
+- Sprinting animations.
+- Jumping animations.
+- Falling animations.
+- Landing animations.
+- Crouching animations.
+- Crawling animations.
+- Climbing animations.
+- Swimming animations.
+- Turning animations.
+- Combat animations.
+- Attack animations.
+- Hit reactions.
+- Death animations.
+- Reload animations.
+- Weapon aiming.
+- Shooting.
+- Holding objects.
+- Carrying objects.
+- Emotes and gestures.
+
+Include tools for:
+
+- Foot contact and foot locking.
+- Root movement.
+- Body balance.
+- Joint movement.
+- Motion arcs.
+- Timing adjustment.
+- Pose comparison.
+- Loop correction.
+- Animation cleanup.
+
+Do not claim that complete professional animations are automatically generated if the application only provides animation editing tools.
+
+If procedural animation assistance is implemented, make it an actual functional system with editable results.
+
+13. ROOT MOTION SYSTEM
+
+Implement root motion support.
+
+Features:
+
+- Enable/disable root motion.
+- Select root bone or root object.
+- Extract root translation.
+- Extract root rotation.
+- Separate root movement from in-place animation.
+- Bake root motion into animation.
+- Preview root motion.
+- Edit root motion curves.
+- Export compatible root motion data.
+- Preserve root motion during animation retargeting where possible.
+
+Support both in-place animations and movement-driven animations.
+
+Avoid applying root motion twice during playback.
+
+14. MOTION RETARGETING ENGINE
+
+Implement an animation retargeting system.
+
+Allow animation transfer between compatible characters with different skeleton structures.
+
+Features:
+
+- Source skeleton selection.
+- Target skeleton selection.
+- Bone mapping.
+- Automatic bone mapping.
+- Manual bone mapping.
+- Bone hierarchy comparison.
+- Rest-pose comparison.
+- Bone orientation correction.
+- Scale adjustment.
+- Root bone mapping.
+- IK-aware retargeting where supported.
+- Retargeting preview.
+- Motion correction.
+- Retargeting validation.
+- Save mapping profiles.
+- Reuse saved profiles.
+- Apply retargeted animation.
+- Export retargeted animation.
+
+Automatic bone mapping must analyze actual bone names, hierarchy, orientation, and structure. Do not rely only on hardcoded bone names.
+
+Provide manual mapping when automatic mapping is uncertain or incorrect.
+
+Display unmapped bones and compatibility warnings.
+
+Preserve original source animation data.
+
+15. MOTION CAPTURE IMPORT
+
+Implement local motion-capture animation import where supported by available libraries and formats.
+
+Support practical motion data formats such as:
+
+- BVH.
+- FBX animation.
+- glTF/GLB animation.
+- Other compatible motion-capture formats supported by the existing import pipeline.
+
+Required workflow:
+
+1. Import motion data.
+2. Parse motion hierarchy and joint transformations.
+3. Display the imported skeleton.
+4. Map source bones to the target rig.
+5. Adjust scale and orientation.
+6. Preview motion.
+7. Retarget motion where necessary.
+8. Apply or bake the animation.
+9. Save it as a reusable animation clip.
+
+Provide clear errors for unsupported, malformed, or incomplete motion files.
+
+Do not claim support for a motion-capture format unless its parser and conversion pipeline actually work.
+
+16. FACIAL ANIMATION SYSTEM
+
+Implement facial animation support for compatible meshes and rigs.
+
+Support:
+
+- Facial bone animation.
+- Blend shapes.
+- Morph targets.
+- Shape keys.
+- Eyebrow movement.
+- Eye movement.
+- Eyelid movement.
+- Mouth movement.
+- Jaw movement.
+- Cheek movement.
+- Facial expression controls.
+
+Provide common expression presets as editable starting points:
+
+- Neutral.
+- Happy.
+- Sad.
+- Angry.
+- Surprised.
+- Fear.
+- Disgust.
+- Blink.
+- Smile.
+- Frown.
+
+These presets must only be available where the mesh or rig has compatible facial controls. Do not create fake expressions on incompatible models.
+
+Allow users to create, save, edit, and animate custom expressions.
+
+17. LIP-SYNC SYSTEM
+
+Implement a basic but functional lip-sync workflow.
+
+Support:
+
+- Manual phoneme keyframing.
+- Viseme-based animation.
+- Mouth shape controls.
+- Jaw movement.
+- Timeline-based speech animation.
+- Audio waveform reference.
+- Synchronization of mouth shapes with audio timing.
+- Manual timing correction.
+- Preview and playback.
+
+If automatic speech-to-viseme processing is available through an offline local model or algorithm, make it optional and locally executable.
+
+Do not require cloud speech services.
+
+If automatic processing is not available, provide manual lip-sync tools and clearly report the limitation.
+
+Audio must be imported locally and must not be uploaded to an external service.
+
+18. MORPH TARGET AND SHAPE KEY ANIMATION
+
+Integrate morph target and shape key animation with the animation engine.
+
+Support:
+
+- Create and edit shape keys where the mesh architecture allows.
+- Animate shape key values.
+- Keyframe morph weights.
+- Blend multiple morph targets.
+- Preview deformations.
+- Copy and paste shape key animation.
+- Export supported morph animations.
+- Preserve existing mesh topology and UV data.
+
+Ensure morph target animation works alongside skeletal animation when supported.
+
+19. VEHICLE AND MECHANICAL ANIMATION
+
+Provide specialized animation workflows for vehicles and mechanical objects.
+
+Support animation of:
+
+- Wheels.
+- Steering.
+- Suspension.
+- Shock absorbers.
+- Doors.
+- Hood.
+- Trunk.
+- Windows.
+- Mirrors.
+- Headlights.
+- Wipers.
+- Propellers.
+- Helicopter rotors.
+- Aircraft control surfaces.
+- Landing gear.
+- Turrets.
+- Mechanical arms.
+- Hinges.
+- Pistons.
+- Gears.
+- Rotating machinery.
+
+Provide:
+
+- Parent-child animation.
+- Rigid part animation.
+- Pivot configuration.
+- Hinge rotation.
+- Linear movement.
+- Mechanical constraints.
+- Rotation limits.
+- Repeating mechanical motion.
+- Synchronized components.
+- Custom control properties.
+
+Mechanical parts should use rigid transforms and hierarchy-based animation where appropriate. Do not unnecessarily apply skeletal skinning to rigid mechanical components.
+
+20. ANIMATION STATE MACHINE
+
+Implement a basic animation state machine for organizing and previewing character animation behavior.
+
+Support:
+
+- Create states.
+- Rename states.
+- Delete states.
+- Assign animation clips.
+- Define transitions.
+- Set transition duration.
+- Define transition conditions.
+- Configure looping.
+- Configure state speed.
+- Blend compatible transitions.
+- Preview state changes.
+- Save and load state machine configurations.
+
+Example states:
+
+Idle → Walk → Run → Jump → Fall → Land → Idle
+
+Allow user-defined states and transitions.
+
+The state machine should be a local animation authoring and preview system. Do not turn this phase into a complete game runtime or gameplay scripting engine.
+
+21. ANIMATION EVENTS AND MARKERS
+
+Support animation events and timeline markers.
+
+Features:
+
+- Add named markers.
+- Edit marker positions.
+- Delete markers.
+- Add event names.
+- Store event metadata.
+- Export supported animation events where the target format permits.
+- Preview events at their corresponding frames.
+- Organize events by animation clip.
+
+Examples include:
+
+- Footstep.
+- Weapon reload point.
+- Attack impact.
+- Sound trigger.
+- Door opening.
+- Landing.
+- Effect trigger.
+
+Events must be stored as actual animation metadata. Do not imply that they automatically execute external game logic.
+
+22. ANIMATION BAKING AND CLEANUP
+
+Implement animation baking and cleanup tools.
+
+Support:
+
+- Bake procedural animation.
+- Bake IK to FK.
+- Bake constraints to keyframes.
+- Bake animation layers.
+- Bake object motion.
+- Bake root motion.
+- Bake compatible rig controls.
+- Reduce redundant keyframes.
+- Smooth animation curves.
+- Remove unwanted jitter.
+- Fix discontinuities.
+- Adjust timing.
+- Normalize rotation data.
+- Loop animation cleanup.
+- Preserve important motion.
+
+Provide preview before destructive baking or reduction.
+
+Keep the original animation intact unless the user explicitly confirms replacement.
+
+23. ANIMATION PREVIEW AND PLAYBACK ENGINE
+
+Implement real-time animation preview in the existing 3D viewport.
+
+Features:
+
+- Real-time playback.
+- Pause and resume.
+- Stop and reset.
+- Loop playback.
+- Playback speed adjustment.
+- Frame-by-frame preview.
+- Multiple animation clip preview.
+- Layered animation preview.
+- IK/FK preview.
+- Facial animation preview.
+- Root motion preview.
+- Mechanical animation preview.
+- Camera preview where supported.
+
+Ensure animation evaluation updates:
+
+- Skeleton transforms.
+- Skinned mesh deformation.
+- Object transforms.
+- Morph targets.
+- Material properties where animated.
+- Parent-child hierarchies.
+- Root motion.
+
+Avoid unnecessary recalculation of unchanged animation data.
+
+The preview must use the actual project scene and rendering engine.
+
+24. UNDO, REDO AND DATA SAFETY
+
+Integrate animation operations with the existing undo/redo system.
+
+Support undo/redo for:
+
+- Keyframe insertion and deletion.
+- Keyframe movement.
+- Curve editing.
+- Animation clip changes.
+- Pose editing.
+- Bone animation.
+- Animation layer changes.
+- Retargeting operations.
+- Animation baking.
+- Morph target animation.
+- Mechanical animation.
+
+Implement safe project saving and recovery.
+
+Avoid corrupting animation data when switching between editing modes or closing the project.
+
+25. IMPORT AND EXPORT INTEGRATION
+
+Integrate animation import/export with Phase 1.
+
+Preserve compatible animation data in:
+
+- GLB.
+- glTF.
+- FBX.
+- DAE.
+- USD / USDA / USDC.
+- USDZ where supported.
+- VRM where supported.
+
+Support importing and exporting:
+
+- Skeletal animation.
+- Bone hierarchy.
+- Bone transformations.
+- Animation clips.
+- Keyframes.
+- Skinning information.
+- Morph target animation.
+- Root motion where supported.
+- Compatible object and mechanical animation.
+
+Important requirements:
+
+1. Use actual format parsers and exporters.
+2. Preserve animation timing and frame rate where possible.
+3. Preserve bone hierarchy and animation channels.
+4. Preserve compatible morph targets.
+5. Preserve multiple animation clips where the format supports them.
+6. Handle coordinate-system and bone-orientation differences.
+7. Handle different rotation representations correctly.
+8. Warn about unsupported animation features before export.
+9. Do not silently discard animation data.
+10. Validate exported files by reopening them through the import pipeline.
+
+Do not claim full FBX, USD, VRM, or other format support unless the relevant animation features are genuinely implemented and tested.
+
+26. ANIMATION USER INTERFACE
+
+Integrate the animation workspace into the existing HEAVEN STUDIO interface.
+
+Maintain the existing mobile-first, full-screen landscape design.
+
+Create dedicated workspaces or panels for:
+
+- Animation Viewport.
+- Timeline.
+- Dope Sheet.
+- Graph Editor.
+- Animation Clip Manager.
+- Pose Library.
+- Animation Layers.
+- Retargeting.
+- Facial Animation.
+- Mechanical Animation.
+- Animation State Machine.
+
+UI requirements:
+
+- Clean and professional interface.
+- Consistent icon style.
+- Precise and recognizable icons.
+- Compact toolbars.
+- Readable timeline and keyframe controls.
+- Touch-friendly selection and manipulation.
+- Pinch-to-zoom and two-finger navigation where appropriate.
+- Contextual tool panels.
+- Numeric property editing.
+- Clear active selection and editing mode.
+- Avoid unnecessary text labels and oversized controls.
+- Avoid cluttering the viewport.
+- Provide accessible controls for mobile screens.
+
+Do not redesign the entire Home Page or unrelated application screens.
+
+27. PERFORMANCE AND MEMORY OPTIMIZATION
+
+Optimize animation processing for Android devices and limited memory.
+
+Requirements:
+
+- Efficient animation evaluation.
+- Efficient bone transformation updates.
+- Efficient skinning.
+- GPU skinning where supported and beneficial.
+- CPU fallback where necessary.
+- Efficient keyframe interpolation.
+- Curve evaluation caching.
+- Animation clip caching.
+- Avoid redundant calculations.
+- Efficient timeline rendering.
+- Efficient viewport updates.
+- Memory-aware animation loading.
+- Large animation support.
+- Safe resource disposal.
+- Background processing for expensive operations.
+- Progress reporting for long operations.
+- Cancellation where safe.
+- Avoid application freezes and crashes.
+
+Use appropriate native and optimized components. Do not force all animation processing into one programming language.
+
+Do not introduce unnecessary dependencies or heavy frameworks.
+
+28. MODULAR ARCHITECTURE
+
+Keep the animation engine modular.
+
+Suggested architecture:
+
+- AnimationCore
+- AnimationData
+- KeyframeSystem
+- TimelineEditor
+- DopeSheetEditor
+- GraphEditor
+- InterpolationEngine
+- AnimationClipManager
+- AnimationLayerSystem
+- PoseSystem
+- IKFKAnimationBridge
+- RootMotionSystem
+- RetargetingEngine
+- MotionCaptureImporter
+- FacialAnimationSystem
+- LipSyncSystem
+- MorphTargetAnimation
+- MechanicalAnimationSystem
+- AnimationStateMachine
+- AnimationEventSystem
+- AnimationBakingSystem
+- AnimationPreviewEngine
+- AnimationImportExport
+- AnimationValidation
+- AnimationUI
+
+These are suggested logical modules, not mandatory filenames. Follow the actual project architecture.
+
+29. TESTING AND VERIFICATION
+
+Perform real code-level tests.
+
+A. Keyframe tests
+
+- Insert, edit, move, duplicate, and delete keyframes.
+- Verify interpolation.
+- Verify frame navigation.
+- Verify timeline synchronization.
+
+B. Editor tests
+
+- Verify Dope Sheet operations.
+- Verify Graph Editor curve editing.
+- Verify channel filtering.
+- Verify multi-keyframe editing.
+
+C. Rigging integration tests
+
+- Animate a Phase 3 rig.
+- Verify bone hierarchy.
+- Verify skin deformation.
+- Verify IK/FK animation.
+- Verify pose editing.
+
+D. Retargeting tests
+
+- Retarget animation between compatible rigs.
+- Test different bone names.
+- Test different bone orientations.
+- Verify manual mapping.
+- Verify automatic mapping.
+- Verify unmapped bone warnings.
+
+E. Character animation tests
+
+- Test skeletal animation.
+- Test root motion.
+- Test layered animation.
+- Test loop correction.
+- Test facial animation on compatible models.
+
+F. Mechanical animation tests
+
+- Test rotating wheels.
+- Test steering.
+- Test hinges and doors.
+- Test parent-child animation.
+- Test mechanical constraints.
+
+G. Import/export tests
+
+- Import an animated GLB/GLTF file.
+- Edit its animation.
+- Export it.
+- Reimport it.
+- Compare skeleton, keyframes, clips, and animation behavior.
+- Repeat for other formats that are actually supported.
+
+H. Stability tests
+
+- Test undo/redo.
+- Test save/reopen.
+- Test large animation clips.
+- Test repeated playback.
+- Test switching between animation workspaces.
+- Test cancellation and resource cleanup.
+
+Do not use placeholder animations as evidence of a working animation engine.
+
+30. FINAL COMPLETION REPORT
+
+After implementation, provide a factual completion report containing:
+
+1. Files created.
+2. Files modified.
+3. Existing systems reused.
+4. New modules implemented.
+5. Animation features fully functional.
+6. Features partially implemented.
+7. Features not implemented.
+8. Supported import/export animation formats.
+9. Known technical limitations.
+10. Build and compilation results.
+11. Automated test results.
+12. Actual code-level verification evidence.
+13. Performance and memory observations.
+14. Remaining blockers.
+
+Use these statuses:
+
+- COMPLETE — Implemented and verified through actual tests.
+- PARTIAL — Implemented with known limitations.
+- NOT IMPLEMENTED — Not implemented.
+- BLOCKED — Cannot be completed because of a specific dependency or technical limitation.
+
+Never mark a feature COMPLETE simply because its UI, button, class, or placeholder exists.
+
+Do not claim successful tests that were not executed.
+
+---
+
+STRICT PHASE BOUNDARIES
+
+This phase is specifically for the Professional 3D Animation Engine.
+
+Do not rebuild:
+
+- Universal Import/Export Engine from Phase 1.
+- Mesh Editing and Modeling Engine from Phase 2.
+- Skeleton Generation and Rigging Engine from Phase 3.
+- UV Mapping Engine from Phase 4.
+- Materials and Texturing Engine from Phase 5.
+
+Integrate with those systems through their existing APIs and data structures.
+
+Do not introduce cloud dependencies, mandatory accounts, or online processing.
+
+Do not replace existing working functionality.
+
+Do not use fake buttons, placeholder editors, simulated keyframes, hardcoded animation previews, or unsupported format claims.
+
+FINAL GOAL: HEAVEN STUDIO must provide a genuinely functional, professional 3D animation creation and editing workflow, including keyframe animation, Timeline, Dope Sheet, Graph Editor, animation clips, layers, IK/FK animation, retargeting, motion-capture import, facial animation, lip-sync tools, root motion, morph-target animation, mechanical animation, preview, baking, and compatible animation import/export — all integrated with the existing HEAVEN STUDIO project and operating offline.
